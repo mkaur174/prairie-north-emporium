@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
-  devise_for :customers
+  devise_for :customers, controllers: { registrations: "customers/registrations" }
   ActiveAdmin.routes(self)
 
   root "products#index"

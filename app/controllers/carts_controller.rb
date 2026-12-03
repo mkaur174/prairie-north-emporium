@@ -1,15 +1,17 @@
 class CartsController < ApplicationController
+  before_action :initialize_cart
+
   def show
     @cart_items = []
     @subtotal = 0
 
-    session[:cart].each do |product_id, quantity|
+    session[:cart].each do |product_id, qty|
       product = Product.find_by(id: product_id)
       next unless product
 
-      line_total = product.price * quantity.to_i
+      line_total = product.price * qty.to_i
       @subtotal += line_total
-      @cart_items << { product: product, quantity: quantity.to_i, line_total: line_total }
+      @cart_items << { product: product, quantity: qty.to_i, line_total: line_total }
     end
   end
 
@@ -22,18 +24,23 @@ class CartsController < ApplicationController
   def update
     id = params[:product_id].to_s
     qty = params[:quantity].to_i
-
     if qty > 0
       session[:cart][id] = qty
-      redirect_to cart_path, notice: "Item quantity updated."
     else
       session[:cart].delete(id)
-      redirect_to cart_path, notice: "Item removed from shopping cart."
     end
+    redirect_to cart_path, notice: "Cart updated."
   end
 
   def remove
-    session[:cart].delete(params[:product_id].to_s)
-    redirect_to cart_path, notice: "Item removed from shopping cart."
+    id = params[:product_id].to_s
+    session[:cart].delete(id)
+    redirect_to cart_path, notice: "Item removed from cart."
+  end
+
+  private
+
+  def initialize_cart
+    session[:cart] ||= {}
   end
 end
