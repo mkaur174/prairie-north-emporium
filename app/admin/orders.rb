@@ -1,5 +1,6 @@
 ActiveAdmin.register Order do
-  actions :index, :show
+  actions :index, :show, :edit, :update
+  permit_params :status
 
   controller do
     def scoped_collection
@@ -27,5 +28,13 @@ ActiveAdmin.register Order do
     column("Grand Total") { |order| strong number_to_currency(order.total_amount) }
     column :status
     column :created_at
+    actions
+  end
+
+  form do |f|
+    f.inputs "Update Order Status" do
+      f.input :status, as: :select, collection: Order::STATUSES, include_blank: false
+    end
+    f.actions
   end
 end

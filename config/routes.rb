@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
+  devise_for :customers
   ActiveAdmin.routes(self)
 
   root "products#index"
@@ -13,7 +14,8 @@ Rails.application.routes.draw do
     delete "remove/:product_id", to: "carts#remove", as: :remove_item
   end
 
-  resources :orders, only: [:new, :create, :show]
+  resources :orders, only: [:index, :new, :create, :show]
+  get "/my_orders", to: "orders#index", as: :my_orders
   get "/about", to: "pages#show", defaults: { slug: "about" }, as: :about
   get "/contact", to: "pages#show", defaults: { slug: "contact" }, as: :contact
 end

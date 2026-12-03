@@ -1,4 +1,7 @@
 class Customer < ApplicationRecord
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+
   belongs_to :province
   has_many :orders, dependent: :destroy
 
@@ -13,4 +16,8 @@ class Customer < ApplicationRecord
             format: { with: /\A[a-zA-Z\s.-]+\z/, message: "only allows letters" }
   validates :postal_code, presence: true,
             format: { with: /\A[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d\z/, message: "must be a valid Canadian postal code (e.g. R3B 1K7)" }
+
+  def full_name
+    "#{first_name} #{last_name}"
+  end
 end

@@ -1,0 +1,44 @@
+<h1 class="mb-4">My Order History</h1>
+
+<% if @orders.empty? %>
+  <div class="alert alert-info">
+    You haven't placed any orders yet. <%= link_to "Browse products", root_path, class: "alert-link" %> to get started!
+  </div>
+<% else %>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle bg-white shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Status</th>
+          <th>Subtotal</th>
+          <th>Taxes</th>
+          <th>Grand Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><strong>#<%= order.id %></strong></td>
+            <td><%= order.created_at.strftime("%b %d, %Y") %></td>
+            <td>
+              <ul class="mb-0 ps-3">
+                <% order.order_items.each do |item| %>
+                  <li><%= item.product.title %> &times; <%= item.quantity %> (<%= number_to_currency(item.price) %>)</li>
+                <% end %>
+              </ul>
+            </td>
+            <td><span class="badge <%= order.status_badge_class %> text-uppercase"><%= order.status %></span></td>
+            <td><%= number_to_currency(order.subtotal) %></td>
+            <td><%= number_to_currency(order.gst_amount + order.pst_amount + order.hst_amount) %></td>
+            <td><strong><%= number_to_currency(order.total_amount) %></strong></td>
+            <td><%= link_to "View Invoice", order_path(order), class: "btn btn-sm btn-outline-primary" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

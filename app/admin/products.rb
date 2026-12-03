@@ -1,6 +1,6 @@
 ActiveAdmin.register Product do
   permit_params :title, :description, :price, :stock_quantity, :category_id, :image
-
+  remove_filter :image_attachment, :image_blob
   index do
     selectable_column
     id_column

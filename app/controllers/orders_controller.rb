@@ -1,11 +1,17 @@
 class OrdersController < ApplicationController
+  before_action :authenticate_customer!, only: [:index]
+
+  def index
+    @orders = current_customer.orders.includes(order_items: :product).order(created_at: :desc)
+  end
+
   def new
     if session[:cart].blank?
       redirect_to cart_path, alert: "Your shopping cart is empty."
       return
     end
 
-    @customer = Customer.new
+    @customer = customer_signed_in? ? current_customer : Customer.new
     @provinces = Province.order(:name)
     @cart_items, @subtotal = build_cart_summary
   end
@@ -14,7 +20,14 @@ class OrdersController < ApplicationController
     @provinces = Province.order(:name)
     @cart_items, @subtotal = build_cart_summary
 
-    @customer = Customer.new(customer_params)
+    if customer_signed_in?
+      @customer = current_customer
+      @customer.assign_attributes(customer_params)
+    else
+      @customer = Customer.new(customer_params)
+      @customer.password = SecureRandom.hex(12) if @customer.encrypted_password.blank?
+    end
+
     if @customer.save
       province = @customer.province
       gst = (@subtotal * province.gst).round(2)
@@ -59,7 +72,7 @@ class OrdersController < ApplicationController
   def build_cart_summary
     items = []
     subtotal = 0
-    session[:cart].each do |product_id, qty|
+    (session[:cart] || {}).each do |product_id, qty|
       product = Product.find_by(id: product_id)
       next unless product
 
