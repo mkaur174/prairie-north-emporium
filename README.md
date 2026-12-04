@@ -164,3 +164,102 @@ git push origin master
   - `[400, 260]` card image in `app/views/products/_product_card.html.erb`
   - `[500, 400]` detail image in `app/views/products/show.html.erb`
 - **How** Open `app/admin/products.rb`, `app/views/products/_product_card.html.erb`, and `app/views/products/show.html.erb` in VS Code to show the `.variant(resize_to_limit: [...])` calls, then inspect the rendered image dimensions in the browser.
+
+## demonstration 3rd
+## Final Marking Session — Step-by-Step Demonstration Guide
+
+### 1. Feature 4.1.1 — W3C Valid HTML Markup (Demonstrate First)
+- **What Was Built:** Added `<html lang="en">` to `app/views/layouts/application.html.erb`, enforced sequential semantic headings (`<h1>` -> `<h2>` -> `<h3>`) across all storefront views, created `app/views/pages/show.html.erb` for `/about` and `/contact`, and configured `W3cHtmlSanitizer` middleware (`app/middleware/w3c_html_sanitizer.rb`) to strip `autocomplete="off"` from hidden CSRF inputs.
+- **How:**
+  1. Open the storefront pages in Chrome: `http://127.0.0.1:3000/`, `/products/103`, `/categories/1`, `/cart`, `/about`, `/contact`, and `/customers/sign_in`.
+  2. Press **`Ctrl + U`** (View Page Source) -> **`Ctrl + A`** -> **`Ctrl + C`**.
+  3. Open the **W3C Nu Html Checker** (`https://validator.w3.org/#validate_by_input`), paste the source code, and click **Check** to show **0 Errors**.
+
+---
+
+### 2. Feature 4.1.2, 4.1.6 & 4.1.7 — Consistent & Responsive Storefront Design
+- **What Was Built:** Unified Bootstrap 5.3.3 layout (`application.html.erb`), shared partials (`shared/navbar`, `shared/breadcrumbs`, `shared/flash`), responsive product cards, and custom theme rules in `app/assets/stylesheets/application.css`.
+- **How:**
+  1. Navigate across Home, Category, Product Detail, Cart, Checkout, Invoice, `/about`, and `/contact` to show consistent styling, cards, badges, and breadcrumbs.
+  2. Open Chrome DevTools (**`F12`** -> Toggle Device Toolbar) to show the responsive collapsible navbar and mobile-friendly single-column layout.
+
+---
+
+### 3. Feature 3.1.4 & 3.1.5 — Customer Accounts & Saved Addresses (Devise)
+- **What Was Built:** Customer authentication (`Customer` model via `devise` with `bcrypt` password hashing) and saved shipping address fields (`first_name`, `last_name`, `phone`, `street_address`, `city`, `postal_code`, and `province_id` foreign key to `provinces`).
+- **How**
+  1. Register a new account at `http://127.0.0.1:3000/customers/sign_up` (or sign in at `/customers/sign_in`) and show the saved profile/address under **Edit Profile**.
+  2. Show `encrypted_password` and `province_id` in `db/schema.rb` or Rails console, and show the session remaining logged in across page reloads.
+
+---
+
+### 4. Feature 3.3.1 — Credit Card Payment Processing (Stripe Test Mode)
+- **What Was Built:** Integrated the `stripe` gem (`config/initializers/stripe.rb` and `OrdersController`) with a Stripe Test-Mode Card Gateway (`GET /orders/:id/payment_cancel`), test card validation, automatic `paid` status updates (`GET /orders/:id/payment_success`), and `stripe_payment_id` storage on `orders`.
+- **How to Demonstrate:**
+  1. Add a product to the cart and click **Proceed to Checkout** (`GET /orders/new`)—show the customer's saved address and provincial GST/PST/HST taxes auto-filled.
+  2. Submit the order to reach the Stripe Test-Mode Gateway and enter Stripe test card **`4242 4242 4242 4242`** (Expiry: `12/28`, CVC: `424`).
+  3. Show the redirected Order Tax Invoice (`GET /orders/:id`) displaying the green **`STATUS: PAID`** badge and the saved **`Stripe Payment ID`** (`pi_test_...`).
+
+---
+
+### 6. Feature 5.1 — Git & GitHub Source Control
+- **What Was Built:** Local Git repository connected to GitHub (`origin/master`) with 32+ descriptive commits spread across the project timeline and multiple feature branches merged into `master`.
+- **How to Demonstrate:**
+  1. Run these commands in the terminal during the marking session:
+     ```bash
+     git rev-list --count HEAD
+     git log --oneline --graph --all -n 20
+     git branch --merged master
+     git status
+     ```
+  2. Show the synced `master` branch on GitHub.
+
+## Final Marking Session — Step-by-Step Demonstration Guide
+
+### 1. Feature 4.1.1 — W3C Valid HTML Markup (Demonstrate First)
+- **What Was Built:** Added `<html lang="en">` to `app/views/layouts/application.html.erb`, enforced sequential semantic headings (`<h1>` -> `<h2>` -> `<h3>`) across all storefront views, created `app/views/pages/show.html.erb` for `/about` and `/contact`, and configured `W3cHtmlSanitizer` middleware (`app/middleware/w3c_html_sanitizer.rb`) to strip `autocomplete="off"` from hidden CSRF inputs.
+- **How to Demonstrate:**
+  1. Open the storefront pages in Chrome: `http://127.0.0.1:3000/`, `/products/103`, `/categories/1`, `/cart`, `/about`, `/contact`, and `/customers/sign_in`.
+  2. Press **`Ctrl + U`** (View Page Source) -> **`Ctrl + A`** -> **`Ctrl + C`**.
+  3. Open the **W3C Nu Html Checker** (`https://validator.w3.org/#validate_by_input`), paste the source code, and click **Check** to show **0 Errors**.
+
+---
+
+### 2. Feature 4.1.2, 4.1.6 & 4.1.7 — Consistent & Responsive Storefront Design
+- **What Was Built:** Unified Bootstrap 5.3.3 layout (`application.html.erb`), shared partials (`shared/navbar`, `shared/breadcrumbs`, `shared/flash`), responsive product cards, and custom theme rules in `app/assets/stylesheets/application.css`.
+- **How to Demonstrate:**
+  1. Navigate across Home, Category, Product Detail, Cart, Checkout, Invoice, `/about`, and `/contact` to show consistent styling, cards, badges, and breadcrumbs.
+  2. Open Chrome DevTools (**`F12`** -> Toggle Device Toolbar) to show the responsive collapsible navbar and mobile-friendly single-column layout.
+
+---
+
+### 3. Feature 3.1.4 & 3.1.5 — Customer Accounts & Saved Addresses (Devise)
+- **What Was Built:** Customer authentication (`Customer` model via `devise` with `bcrypt` password hashing) and saved shipping address fields (`first_name`, `last_name`, `phone`, `street_address`, `city`, `postal_code`, and `province_id` foreign key to `provinces`).
+- **How to Demonstrate:**
+  1. Register a new account at `http://127.0.0.1:3000/customers/sign_up` (or sign in at `/customers/sign_in`) and show the saved profile/address under **Edit Profile**.
+  2. Show `encrypted_password` and `province_id` in `db/schema.rb` or Rails console, and show the session remaining logged in across page reloads.
+
+---
+
+### 4. Feature 3.3.1 — Credit Card Payment Processing (Stripe Test Mode)
+- **What Was Built:** Integrated the `stripe` gem (`config/initializers/stripe.rb` and `OrdersController`) with a Stripe Test-Mode Card Gateway (`GET /orders/:id/payment_cancel`), test card validation, automatic `paid` status updates (`GET /orders/:id/payment_success`), and `stripe_payment_id` storage on `orders`.
+- **How to Demonstrate:**
+  1. Add a product to the cart and click **Proceed to Checkout** (`GET /orders/new`)—show the customer's saved address and provincial GST/PST/HST taxes auto-filled.
+  2. Submit the order to reach the Stripe Test-Mode Gateway and enter Stripe test card **`4242 4242 4242 4242`** (Expiry: `12/28`, CVC: `424`).
+  3. Show the redirected Order Tax Invoice (`GET /orders/:id`) displaying the green **`STATUS: PAID`** badge and the saved **`Stripe Payment ID`** (`pi_test_...`).
+
+---
+
+### 5. Feature 3.2.2 — Order Status Management
+- **What Was Built:** Order lifecycle statuses (`pending`, `paid`, `shipped`, `cancelled`) updated automatically upon Stripe payment confirmation and manageable manually via ActiveAdmin (`app/admin/orders.rb`).
+- **How to Demonstrate:**
+  1. Open `http://127.0.0.1:3000/admin/orders` to show the newly paid order with its `paid` badge and saved `stripe_payment_id`.
+  2. Edit the order in ActiveAdmin, change its status from **`paid`** to **`shipped`**, and refresh `/my_orders` on the customer side to show the updated `SHIPPED` badge.
+
+---
+
+### 6. Feature 5.1 — Git & GitHub Source Control
+- **What Was Built:** Local Git repository connected to GitHub (`origin/master`) with 32+ descriptive commits spread across the project timeline and multiple feature branches merged into `master`.
+- **How to Demonstrate:**
+  1. Run `git rev-list --count HEAD`, `git log --oneline --graph --all -n 20`, `git branch --merged master`, and `git status` in the terminal.
+  2. Show the synced `master` branch on GitHub.
