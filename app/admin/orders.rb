@@ -27,6 +27,7 @@ ActiveAdmin.register Order do
     end
     column("Grand Total") { |order| strong number_to_currency(order.total_amount) }
     column :status
+    column :stripe_payment_id
     column :created_at
     actions
   end

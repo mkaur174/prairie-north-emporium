@@ -70,3 +70,5 @@ gem "kaminari", "~> 1.3"
 gem "image_processing", "~> 2.2"
 
 gem "mini_magick", "~> 5.4"
+
+gem "stripe", "~> 21.1"
