@@ -4,6 +4,7 @@ class Customer < ApplicationRecord
 
   belongs_to :province
   has_many :orders, dependent: :destroy
+  has_many :reviews, dependent: :destroy
 
   validates :first_name, :last_name, presence: true,
             format: { with: /\A[a-zA-Z\s'-]+\z/, message: "only allows letters, spaces, hyphens, and apostrophes" }

@@ -1,4 +1,10 @@
 class Product < ApplicationRecord
+  has_many :reviews, dependent: :destroy
+
+  def average_rating
+    reviews.average(:rating)&.round(1)
+  end
+
   belongs_to :category
   has_many :order_items, dependent: :restrict_with_error
   has_many :orders, through: :order_items
