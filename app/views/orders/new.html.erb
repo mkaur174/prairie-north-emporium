@@ -2,7 +2,7 @@
 
 <% if @customer.errors.any? %>
   <div class="alert alert-danger">
-    <h5>Please fix the following errors:</h5>
+    <h2 class="h5">Please fix the following errors:</h2>
     <ul class="mb-0">
       <% @customer.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>

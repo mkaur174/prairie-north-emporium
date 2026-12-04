@@ -33,7 +33,7 @@
 
   <% if customer_signed_in? %>
     <div class="bg-light p-3 rounded border mb-4">
-      <h5 class="mb-3">Write a Review</h5>
+      <h2 class="h5 mb-3">Write a Review</h2>
       <%= form_with model: [@product, Review.new], local: true, data: { turbo: false } do |f| %>
         <div class="row g-3">
           <div class="col-md-4">
