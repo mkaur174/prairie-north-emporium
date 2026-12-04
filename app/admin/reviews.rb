@@ -1,6 +1,11 @@
 ActiveAdmin.register Review do
   actions :index, :show, :destroy
 
+  filter :product
+  filter :customer
+  filter :rating
+  filter :created_at
+
   index do
     id_column
     column :product
