@@ -18,7 +18,8 @@
       <div class="d-flex flex-wrap align-items-center gap-2">
         <% if customer_signed_in? %>
           <span class="navbar-text text-light small me-1">Hi, <%= current_customer.first_name %></span>
-          <%= link_to "My Orders", my_orders_path, class: "btn btn-sm btn-outline-light" %>
+          <%= link_to "Edit Profile", edit_customer_registration_path, class: "btn btn-sm btn-outline-info" %>
+        <%= link_to "My Orders", my_orders_path, class: "btn btn-sm btn-outline-light" %>
           <%= button_to "Sign Out", destroy_customer_session_path, method: :delete, class: "btn btn-sm btn-outline-secondary" %>
         <% else %>
           <%= link_to "Sign In", new_customer_session_path, class: "btn btn-sm btn-outline-light" %>
